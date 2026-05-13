@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-LOG_FILE="/var/log/devops-setup.log"
+LOG_FILE=".devops-setup.log"
 
 echo "Starting environment setup" | tee -a $LOG_FILE
 

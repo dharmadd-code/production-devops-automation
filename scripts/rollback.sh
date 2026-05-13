@@ -1,11 +1,20 @@
 #!/bin/bash
 
+set -euo pipefail
+
+RELEASE_DIR="./releases"
+
 echo "Rollback initiated"
 
-PREVIOUS_RELEASE=$(ls -dt /opt/nodeapp/releases/* | sed -n '2p')
+PREVIOUS_RELEASE=$(ls -dt $RELEASE_DIR/* | sed -n '2p')
 
-ln -sfn $PREVIOUS_RELEASE /opt/nodeapp/releases/current
+if [ -z "$PREVIOUS_RELEASE" ]; then
+    echo "No previous release found"
+    exit 1
+fi
 
-systemctl restart nodeapp
+echo "Rolling back to: $PREVIOUS_RELEASE"
 
-echo "Rollback completed"
+ln -sfn "$PREVIOUS_RELEASE" "$RELEASE_DIR/current"
+
+echo "Rollback completed successfully"

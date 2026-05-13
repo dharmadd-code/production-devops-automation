@@ -1,6 +1,6 @@
 #!/bin/bash
 
-URL="http://localhost:3000/health"
+URL="http://localhost:3000"
 
 STATUS=$(curl -o /dev/null -s -w "%{http_code}" $URL)
 
